@@ -25,7 +25,6 @@ export default function Tips() {
               key={t.id}
               style={{ '--tip': t.color, '--tip-soft': t.soft }}
             >
-              <span className="tip__emoji">{t.emoji}</span>
               <h3 className="tip__title">{t.title}</h3>
               <p className="tip__text">{t.text}</p>
               <span className="tip__corner" />
