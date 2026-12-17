@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { CHANNEL } from '../data/videos'
-import { Pulse, YouTube } from './Icons'
+import { YouTube } from './Icons'
 import './Nav.css'
 
 const LINKS = [
-  { id: '#articles', label: 'Articles' },
+  { id: '#articles', label: 'Health Library' },
   { id: '#news', label: 'Health News' },
-  { id: '#tips', label: 'Tips' },
-  { id: '#about', label: 'About' },
-  { id: '#portfolio', label: 'Portfolio' },
+  { id: '#tips', label: 'Everyday Tips' },
+  { id: '#about', label: 'About Matthew' },
 ]
 
 export default function Nav() {
@@ -28,86 +27,46 @@ export default function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
   }, [open])
 
-  const go = (hash) => (e) => {
+  const go = (hash) => (event) => {
     setOpen(false)
-    // On the home page, let the native anchor + scroll-padding-top handle it.
     if (pathname === '/') return
-    // From another route, go home first, then scroll to the section.
-    e.preventDefault()
+    event.preventDefault()
     navigate('/')
-    setTimeout(() => {
-      const el = document.querySelector(hash)
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
-    }, 90)
+    window.setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 100)
   }
 
   return (
     <>
       <header ref={nav} className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
         <div className="nav__inner container">
-          <Link to="/" className="nav__brand" aria-label="NeoPulse home">
-            <span className="nav__mark">
-              <Pulse size={19} />
-            </span>
-            <span className="nav__wordmark">
-              Neo<span className="grad-cool">Pulse</span>
-            </span>
+          <Link to="/" className="nav__brand" aria-label="MD-Neo Talks home">
+            <span className="nav__mark" aria-hidden="true">M</span>
+            <span className="nav__wordmark">MD-Neo Talks</span>
           </Link>
-
           <nav className="nav__links" aria-label="Primary">
-            {LINKS.map((l) => (
-              <a key={l.id} href={l.id} className="nav__link" onClick={go(l.id)}>
-                {l.label}
-              </a>
+            {LINKS.map((link) => (
+              <a key={link.id} href={link.id} className="nav__link" onClick={go(link.id)}>{link.label}</a>
             ))}
           </nav>
-
-          <a
-            className="btn nav__cta"
-            href={CHANNEL.subscribeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="btn nav__cta" href={CHANNEL.subscribeUrl} target="_blank" rel="noopener noreferrer">
             <YouTube size={17} /> Subscribe
           </a>
-
-          <a
-            className="nav__logo"
-            href={CHANNEL.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${CHANNEL.name} on YouTube`}
-          >
-            <img src="/mdneotalks-logo.jpg" alt={`${CHANNEL.name} logo`} width="46" height="46" />
-          </a>
-
-          <button
-            className={`nav__burger ${open ? 'is-open' : ''}`}
-            onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            <span />
-            <span />
+          <button className={`nav__burger ${open ? 'is-open' : ''}`}
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+            <span /><span />
           </button>
         </div>
       </header>
-
-      <div className={`nav__mobile ${open ? 'is-open' : ''}`}>
-        {LINKS.map((l) => (
-          <a key={l.id} href={l.id} onClick={go(l.id)}>
-            {l.label}
-          </a>
+      <div className={`nav__mobile ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+        {LINKS.map((link) => (
+          <a key={link.id} href={link.id} onClick={go(link.id)} tabIndex={open ? 0 : -1}>{link.label}</a>
         ))}
-        <a
-          className="btn nav__mobile-cta"
-          href={CHANNEL.subscribeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setOpen(false)}
-        >
+        <a className="btn nav__mobile-cta" href={CHANNEL.subscribeUrl} target="_blank"
+          rel="noopener noreferrer" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
           <YouTube size={18} /> Subscribe on YouTube
         </a>
       </div>
