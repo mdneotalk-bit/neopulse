@@ -41,7 +41,7 @@ export default function Articles() {
         <nav className="lib-nav reveal" aria-label="Jump to topic">
           {groups.map((g) => (
             <a key={g.id} href={`#topic-${g.id}`} className="lib-nav__pill" style={{ '--cat': g.accent, '--cat-soft': g.soft }}>
-              <span className="lib-nav__emoji">{g.emoji}</span>
+              
               {g.label}
               <span className="lib-nav__count">{g.posts.length}</span>
             </a>
@@ -67,7 +67,7 @@ export default function Articles() {
               </div>
               <div className="lib-spot__body">
                 <span className="tag" style={{ '--cat': spotlight.accent, '--cat-soft': spotlight.soft }}>
-                  {spotlight.emoji} {spotlight.categoryLabel}
+                  {spotlight.categoryLabel}
                 </span>
                 <h3 className="lib-spot__title">{spotlight.title}</h3>
                 <p className="lib-spot__excerpt">{spotlight.excerpt}</p>
@@ -100,7 +100,7 @@ export default function Articles() {
         {groups.map((g) => (
           <div className="lib-topic" id={`topic-${g.id}`} key={g.id} style={{ '--cat': g.accent, '--cat-soft': g.soft }}>
             <div className="lib-topic__head reveal">
-              <span className="lib-topic__badge">{g.emoji}</span>
+              
               <div className="lib-topic__title">
                 <h3>{g.label}</h3>
                 <p>{g.blurb}</p>
