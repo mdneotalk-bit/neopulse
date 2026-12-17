@@ -22,7 +22,7 @@ export default function ArticleCard({ post, size = 'md', className = '' }) {
           className="acard__img"
         />
         <span className="acard__cat tag" style={{ '--cat': post.accent, '--cat-soft': post.soft }}>
-          {post.emoji} {post.categoryLabel}
+          {post.categoryLabel}
         </span>
         <span className="acard__go">
           <ArrowUpRight size={18} />
